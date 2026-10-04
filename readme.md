@@ -31,7 +31,7 @@ MongoDB 配置使用 `MONGODB_URI`、`MONGODB_DATABASE`；管理员配置使用 
 - 隐私政策：`https://www.yaoshang.tech/privacy`
 - 服务条款：`https://www.yaoshang.tech/terms`
 
-页面通过共用 `web/src/components/legal-page` 排版，域名与联系邮箱集中在 `web/src/site.ts`。Piko Games 的说明按当前本地存档、未接入广告和统计 SDK 的版本编写；其他游戏的 AdMob / Firebase 条款仅适用于实际接入的服务，发布前需核对已上线游戏的 SDK 清单。后续接入广告、统计、云存档或内购时，同步更新政策、页面日期及商店隐私披露；不能仅增加政策文案而省略必要的权限或同意流程。
+页面通过共用 `web/src/components/legal-page` 排版，域名与联系邮箱集中在 `web/src/site.ts`。Piko Games 的说明覆盖本地存档及支持版本中的可选私有 CloudKit 同步；语言、声音、震动设置仍留在设备上。当前未接入广告和统计 SDK；其他游戏的 AdMob / Firebase 条款仅适用于实际接入的服务，发布前需核对已上线游戏的 SDK 清单。后续接入广告、统计或内购时，同步更新政策、页面日期及商店隐私披露；不能仅增加政策文案而省略必要的权限或同意流程。
 
 ## 构建与容器
 

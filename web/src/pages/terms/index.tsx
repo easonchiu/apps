@@ -26,7 +26,9 @@ export default function Terms() {
       </ul>
 
       <h2>3. Progress and settings</h2>
-      <p>Piko Games stores progress, unfinished games, favorites and settings on your device. It does not currently provide an account or a cloud-sync service operated by us. Deleting app data, resetting progress, uninstalling the app or changing devices may cause you to lose this information. Device backups are managed by your operating system and may not always restore game data.</p>
+      <p>Piko Games saves progress, unfinished games, favorites and settings on your device. In versions that offer iCloud Sync, you may also connect to Apple’s iCloud service to synchronize progress and favorites across devices. No separate account with us is required; your Apple Account and Apple’s terms apply to iCloud. Language, sound and haptics settings remain specific to each device.</p>
+      <p>Cloud sync depends on your account, connection, available storage and Apple’s service. Changes made offline are saved locally and can sync after you reconnect. Multi-device changes may be merged; resets and newer saved-game changes can replace older progress. When you change iCloud accounts, the game asks whether to merge device progress or restore that account’s save. Restoring replaces the device’s progress. Stopping sync does not erase an existing cloud save.</p>
+      <p>Deleting app or iCloud data, resetting progress, uninstalling the app or changing devices may cause data loss. Sync and operating-system backups are not a guarantee that every save can be recovered. Review the game’s sync status before relying on another device to continue playing.</p>
       <p>Other games may handle saves differently. Check the features available in the game you are using. We cannot retrieve saves that exist only on your device.</p>
 
       <h2>4. Ads and optional purchases</h2>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import LegalPage from '../../components/legal-page';
 import { site } from '../../site';
 
-/** Separates local game data from website submissions and services in individual games. */
+/** Separates optional private iCloud saves, local preferences and website support data. */
 export default function Privacy() {
   return (
     <LegalPage
@@ -13,7 +13,9 @@ export default function Privacy() {
       <p>{site.name} (“we”, “us”) provides casual games, including Piko Games, and the website <a href={site.url}>{site.url}</a>. This policy explains how information is handled when you play our games, visit our website or contact us. Features and third-party services can differ between games; the sections about ads, analytics and purchases apply only where those services are included.</p>
 
       <h2>1. Information in Piko Games</h2>
-      <p>Piko Games currently works without a player account. Your completed levels, scores, unfinished games, favorite games, tutorial progress and preferences such as language, sound and haptics are stored locally on your device. We do not upload this information to our servers or provide our own cloud-sync service.</p>
+      <p>Piko Games can be played without creating an account with us. Your completed levels, scores, unfinished games, favorite games, tutorial progress and preferences are saved on your device.</p>
+      <p>In versions that offer iCloud Sync, you can choose to connect in the game’s Settings. Progress, scores, unfinished games, tutorial completion and favorites are then also stored in your private Apple CloudKit database and synchronized with your other Apple devices using the same iCloud account. Language, sound and haptics preferences remain specific to each device. We do not send game saves to our own servers or receive your Apple Account email address or password. The app keeps an opaque iCloud account identifier on the device to prevent mixing saves from different accounts.</p>
+      <p>Sync is optional and off until you connect. It requires an available iCloud account, internet access and sufficient iCloud storage. Apple operates this service under its <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a> and applicable iCloud terms. You can stop syncing in the game’s Settings without deleting your local progress or the existing cloud save.</p>
       <p>The current Piko Games version does not include an advertising or third-party analytics SDK and does not collect an advertising identifier. If this changes, we will update this policy and the relevant app-store privacy disclosures before introducing the new collection, and obtain any permission required by law or the platform.</p>
       <p>Local app data may be included in backups managed by Apple or your device’s operating system, depending on your settings. Those backups are governed by the platform’s privacy practices.</p>
 
@@ -23,7 +25,7 @@ export default function Privacy() {
         <li><strong>Email:</strong> If you email us, we receive your email address, your message and any attachments or other information you choose to include. Please do not send passwords, payment-card details or unnecessary sensitive information.</li>
         <li><strong>Technical logs:</strong> Our website servers receive information needed to deliver and protect the site, such as your IP address, request time, requested page, response status and technical request information. We use it to operate the website, investigate errors and prevent abuse.</li>
       </ul>
-      <p>Our public website does not currently use advertising cookies or third-party analytics scripts. Restricted administrator pages use browser local storage to keep an administrator’s sign-in token. Game images loaded from Apple’s image servers send ordinary network request information to Apple; opening app-store links or other external links also brings you under the relevant provider’s privacy policy.</p>
+      <p>Our public website does not currently use advertising cookies or third-party analytics scripts. Website hosting and security services may use cookies to protect the site and prevent abuse. Restricted administrator pages use browser local storage to keep an administrator’s sign-in token. Game images loaded from Apple’s image servers send ordinary network request information to Apple; opening app-store links or other external links also brings you under the relevant provider’s privacy policy.</p>
 
       <h2>3. Ads and analytics in other games</h2>
       <p>Where a game uses advertising or analytics services, those providers may receive data through their software development kits. Depending on the service and permissions, this can include an IP address, device and operating-system information, app interactions, ad views and clicks, diagnostics, and an advertising or app-instance identifier. An IP address may also be used to estimate a general location; this is different from accessing your device’s precise location.</p>
@@ -47,6 +49,7 @@ export default function Privacy() {
 
       <h2>6. Keeping and deleting information</h2>
       <p>Local game data remains on your device until you reset it, remove app data or uninstall the app. Operating-system backups may keep a separate copy. We cannot remotely access or delete a save that exists only on your device.</p>
+      <p>An iCloud save is separate from local app data: uninstalling the app or stopping sync does not automatically delete it. You can manage or delete the app’s iCloud data through Apple’s iCloud storage settings. Stop syncing on your devices first if you do not want local saves to be uploaded again. Where a progress-reset option is available, a reset while connected also clears synchronized game progress, but keeps favorites. Small version and deletion markers remain in the cloud save to prevent older devices from restoring removed progress; removing the app’s iCloud data also removes those markers.</p>
       <p>We retain support submissions while needed to handle the request and any related follow-up or dispute. Technical logs are retained for operational and security needs. Retention depends on the purpose and any applicable legal requirement; we delete or anonymize information when it is no longer needed. You can request deletion of information we hold by contacting us below. Information held independently by app stores or other providers is subject to their retention policies.</p>
 
       <h2>7. Your choices and rights</h2>
