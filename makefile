@@ -1,8 +1,8 @@
-.PHONY: build dev clean install web-dev web-build run push start start-bg stop
+.PHONY: all build check dev clean install web-dev web-build run docker start start-bg stop
 
 # 安装依赖
 install:
-	cd web && npm install
+	cd web && npm ci
 
 # 开发模式 - 只运行前端开发服务器
 web-dev:
@@ -16,8 +16,8 @@ web-build:
 dev: web-build
 	go run main.go
 
-# 生产构建（原有的构建命令，添加前端构建）
-build:
+# 生产构建：先更新内嵌网页，再编译 Linux amd64 二进制。
+build: web-build
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o ./run -tags=jsoniter -trimpath -ldflags '-s -w'
 
 docker: build
@@ -31,7 +31,14 @@ docker: build
 
 # 本地运行
 run:
-	./ysgame
+	./run
+
+# 验证前端质量、后端测试与静态检查；先生成 embed 所需的资源。
+check: web-build
+	cd web && npm run lint
+	cd web && npm test
+	go test ./...
+	go vet ./...
 
 # 清理构建产物
 clean:
@@ -40,9 +47,13 @@ clean:
 	rm -rf dist
 	rm -rf tmp
 	rm -f ./ysgame
+	rm -f ./run
 
 # 完整构建流程（从零开始）
-all: clean install build
+all:
+	$(MAKE) clean
+	$(MAKE) install
+	$(MAKE) build
 
 # 快速启动（前台运行，用于开发）
 start: web-build

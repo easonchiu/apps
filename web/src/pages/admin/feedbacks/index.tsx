@@ -1,31 +1,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useFeedbacks } from './use-feedbacks';
 import './style.css';
-
-interface Feedback {
-  id: string;
-  email: string;
-  content: string;
-  app: string;
-  status: string;
-  created_at: string;
-}
-
-interface FeedbackResponse {
-  data: Feedback[];
-  total: number;
-  page: number;
-  pageSize: number;
-}
 
 const PAGE_SIZE = 20;
 
 export default function AdminFeedbacks() {
-  const [feedbacks, setFeedbacks] = useState<Feedback[]>([]);
   const [page, setPage] = useState(1);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [filterApp, setFilterApp] = useState('');
   const [debouncedApp, setDebouncedApp] = useState('');
@@ -33,16 +15,14 @@ export default function AdminFeedbacks() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const navigate = useNavigate();
 
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-
-  const isAllSelected = feedbacks.length > 0 && feedbacks.every((fb) => selectedIds.has(fb.id));
-
   const handleAppChange = (value: string) => {
     setFilterApp(value);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
       setDebouncedApp(value);
       setPage(1);
+      setSelectedIds(new Set());
+      setActionError('');
     }, 400);
   };
 
@@ -55,58 +35,22 @@ export default function AdminFeedbacks() {
     navigate('/admin', { replace: true });
   }, [navigate]);
 
-  const fetchFeedbacks = useCallback(async (p: number) => {
-    const token = localStorage.getItem('admin_token');
-    if (!token) {
-      navigate('/admin', { replace: true });
-      return;
-    }
+  const params = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (debouncedApp) params.set('app', debouncedApp);
+  if (filterStatus) params.set('status', filterStatus);
+  const { feedbacks, total, loading, error: loadError, refresh } = useFeedbacks(
+    `/wwwapi/admin/feedbacks?${params}`, logout
+  );
+  const error = actionError || loadError;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const isAllSelected = feedbacks.length > 0 && feedbacks.every((fb) => selectedIds.has(fb.id));
 
-    setLoading(true);
-    setError('');
-
-    try {
-      const params = new URLSearchParams({ page: String(p), pageSize: String(PAGE_SIZE) });
-      if (debouncedApp) params.set('app', debouncedApp);
-      if (filterStatus) params.set('status', filterStatus);
-
-      const response = await fetch(
-        `/wwwapi/admin/feedbacks?${params}`,
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-
-      if (response.status === 401) {
-        logout();
-        return;
-      }
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch feedbacks');
-      }
-
-      const data: FeedbackResponse = await response.json();
-      setFeedbacks(data.data || []);
-      setTotal(data.total);
-    } catch {
-      setError('Failed to load feedbacks. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  }, [navigate, logout, debouncedApp, filterStatus]);
-
-  useEffect(() => {
-    const token = localStorage.getItem('admin_token');
-    if (!token) {
-      navigate('/admin', { replace: true });
-      return;
-    }
-    fetchFeedbacks(page);
-  }, [page, fetchFeedbacks, navigate]);
-
-  // Clear selection when page changes
-  useEffect(() => {
+  /** Resets page-local selections in the same update as navigation, without a follow-up effect. */
+  const changePage = (nextPage: number) => {
+    setPage(nextPage);
     setSelectedIds(new Set());
-  }, [page]);
+    setActionError('');
+  };
 
   const toggleSelect = (id: string) => {
     setSelectedIds((prev) => {
@@ -134,6 +78,7 @@ export default function AdminFeedbacks() {
 
     const token = localStorage.getItem('admin_token');
     if (!token) { logout(); return; }
+    setActionError('');
 
     try {
       const response = await fetch('/wwwapi/admin/feedbacks', {
@@ -149,9 +94,9 @@ export default function AdminFeedbacks() {
       if (!response.ok) throw new Error('Failed to delete feedbacks');
 
       setSelectedIds(new Set());
-      fetchFeedbacks(page);
+      refresh();
     } catch {
-      setError('Failed to delete feedbacks. Please try again.');
+      setActionError('Failed to delete feedbacks. Please try again.');
     }
   };
 
@@ -160,6 +105,7 @@ export default function AdminFeedbacks() {
 
     const token = localStorage.getItem('admin_token');
     if (!token) { logout(); return; }
+    setActionError('');
 
     try {
       const response = await fetch('/wwwapi/admin/feedbacks/status', {
@@ -175,9 +121,9 @@ export default function AdminFeedbacks() {
       if (!response.ok) throw new Error('Failed to update status');
 
       setSelectedIds(new Set());
-      fetchFeedbacks(page);
+      refresh();
     } catch {
-      setError('Failed to update status. Please try again.');
+      setActionError('Failed to update status. Please try again.');
     }
   };
 
@@ -216,7 +162,7 @@ export default function AdminFeedbacks() {
         <select
           className="filter-select"
           value={filterStatus}
-          onChange={(e) => { setFilterStatus(e.target.value); setPage(1); }}
+          onChange={(e) => { setFilterStatus(e.target.value); changePage(1); }}
         >
           <option value="">All Status</option>
           <option value="pending">Pending</option>
@@ -294,7 +240,7 @@ export default function AdminFeedbacks() {
             <div className="pagination">
               <button
                 disabled={page <= 1}
-                onClick={() => setPage((p) => p - 1)}
+                onClick={() => changePage(page - 1)}
               >
                 Previous
               </button>
@@ -303,7 +249,7 @@ export default function AdminFeedbacks() {
               </span>
               <button
                 disabled={page >= totalPages}
-                onClick={() => setPage((p) => p + 1)}
+                onClick={() => changePage(page + 1)}
               >
                 Next
               </button>

@@ -2,20 +2,26 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import './style.css';
 
+const navigationItems = [
+  { path: '/', label: 'GAMES' },
+  { path: '/privacy', label: 'PRIVACY POLICY' },
+  { path: '/terms', label: 'TERMS OF SERVICE' },
+  { path: '/contact', label: 'CONTACT' },
+  { path: '/feedback', label: 'FEEDBACK' },
+] as const;
+
+/** Keeps desktop and mobile navigation in sync, including the two legal pages. */
 export default function Header() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
+  /** Highlights game details under Games and all other pages by their exact route. */
   const isActive = (path: string) => {
-    if (path === '/' && location.pathname === '/') return true;
-    if (path === '/privacy' && location.pathname === '/privacy') return true;
-    if (path === '/contact' && location.pathname === '/contact') return true;
-    if (path === '/feedback' && location.pathname === '/feedback') return true;
-    if (path === '/news' && location.pathname === '/news') return true;
-    if (path === '/' && location.pathname.startsWith('/games/')) return true;
-    return false;
+    return location.pathname === path ||
+      (path === '/' && location.pathname.startsWith('/games/'));
   };
 
+  /** Closes the compact menu after choosing a destination. */
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -25,26 +31,14 @@ export default function Header() {
 
         <nav className="desktop-nav">
           <ul>
-            <li>
-              <Link to="/" className={isActive('/') ? 'active' : ''}>
-                GAMES
-              </Link>
-            </li>
-            <li>
-              <Link to="/privacy" className={isActive('/privacy') ? 'active' : ''}>
-                PRIVACY POLICY
-              </Link>
-            </li>
-            <li>
-              <Link to="/contact" className={isActive('/contact') ? 'active' : ''}>
-                CONTACT
-              </Link>
-            </li>
-            <li>
-              <Link to="/feedback" className={isActive('/feedback') ? 'active' : ''}>
-                FEEDBACK
-              </Link>
-            </li>
+            {navigationItems.map(({ path, label }) => (
+              <li key={path}>
+                <Link to={path} className={isActive(path) ? 'active' : ''}
+                  aria-current={isActive(path) ? 'page' : undefined}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -62,26 +56,14 @@ export default function Header() {
 
       <div className={`mobile-dropdown${menuOpen ? ' open' : ''}`}>
         <ul>
-          <li>
-            <Link to="/" className={isActive('/') ? 'active' : ''} onClick={closeMenu}>
-              GAMES
-            </Link>
-          </li>
-          <li>
-            <Link to="/privacy" className={isActive('/privacy') ? 'active' : ''} onClick={closeMenu}>
-              PRIVACY POLICY
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" className={isActive('/contact') ? 'active' : ''} onClick={closeMenu}>
-              CONTACT
-            </Link>
-          </li>
-          <li>
-            <Link to="/feedback" className={isActive('/feedback') ? 'active' : ''} onClick={closeMenu}>
-              FEEDBACK
-            </Link>
-          </li>
+          {navigationItems.map(({ path, label }) => (
+            <li key={path}>
+              <Link to={path} className={isActive(path) ? 'active' : ''}
+                aria-current={isActive(path) ? 'page' : undefined} onClick={closeMenu}>
+                {label}
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </header>

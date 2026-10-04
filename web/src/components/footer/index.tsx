@@ -6,6 +6,8 @@ export default function Footer() {
     <footer className="app-footer">
       <nav>
         <ul>
+          <li><Link to="/privacy">Privacy Policy</Link></li>
+          <li><Link to="/terms">Terms of Service</Link></li>
           <li><Link to="/contact">Contact</Link></li>
           <li><Link to="/feedback">Feedback</Link></li>
         </ul>

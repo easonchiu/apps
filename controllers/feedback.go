@@ -9,9 +9,8 @@ import (
 	"ysgame/models"
 
 	"github.com/gin-gonic/gin"
-	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/bson/primitive"
-	"go.mongodb.org/mongo-driver/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // SubmitFeedback handles feedback submission
@@ -128,9 +127,9 @@ func BatchDeleteFeedback(c *gin.Context) {
 		return
 	}
 
-	objectIDs := make([]primitive.ObjectID, 0, len(req.IDs))
+	objectIDs := make([]bson.ObjectID, 0, len(req.IDs))
 	for _, id := range req.IDs {
-		oid, err := primitive.ObjectIDFromHex(id)
+		oid, err := bson.ObjectIDFromHex(id)
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ID: " + id})
 			return
@@ -167,9 +166,9 @@ func BatchUpdateFeedbackStatus(c *gin.Context) {
 		return
 	}
 
-	objectIDs := make([]primitive.ObjectID, 0, len(req.IDs))
+	objectIDs := make([]bson.ObjectID, 0, len(req.IDs))
 	for _, id := range req.IDs {
-		oid, err := primitive.ObjectIDFromHex(id)
+		oid, err := bson.ObjectIDFromHex(id)
 		if err != nil {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid ID: " + id})
 			return

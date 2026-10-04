@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
-	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // maskMongoURI 脱敏 URI 中的密码，便于日志打印
@@ -36,12 +36,12 @@ var (
 	Database *mongo.Database
 )
 
-// InitMongoDB initializes MongoDB connection
+// InitMongoDB connects with the v2 driver and publishes the client only after a successful ping.
 func InitMongoDB() error {
 	// Get MongoDB URI from environment variable or use default
 	mongoURI := os.Getenv("MONGODB_URI")
 	if mongoURI == "" {
-		mongoURI = "mongodb://localhost:27017"
+		mongoURI = "mongodb://localhost:27018"
 		log.Printf("[MongoDB] MONGODB_URI not set, using default: %s", maskMongoURI(mongoURI))
 	} else {
 		log.Printf("[MongoDB] MONGODB_URI from env: %s", maskMongoURI(mongoURI))
@@ -63,19 +63,22 @@ func InitMongoDB() error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	var err error
-	Client, err = mongo.Connect(ctx, clientOptions)
+	client, err := mongo.Connect(clientOptions)
 	if err != nil {
 		return err
 	}
 
 	// Ping the database
-	err = Client.Ping(ctx, nil)
+	err = client.Ping(ctx, nil)
 	if err != nil {
+		cleanupCtx, cleanupCancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cleanupCancel()
+		_ = client.Disconnect(cleanupCtx)
 		return err
 	}
 
-	Database = Client.Database(dbName)
+	Client = client
+	Database = client.Database(dbName)
 	log.Printf("Connected to MongoDB database: %s", dbName)
 
 	return nil

@@ -1,18 +1,18 @@
-import { type ReactNode } from 'react';
+import { Suspense } from 'react';
+import { Outlet } from 'react-router-dom';
 import Header from '../header';
 import Footer from '../footer';
 import './style.css';
 
-interface LayoutProps {
-  children: ReactNode;
-}
-
-export default function Layout({ children }: LayoutProps) {
+/** Keeps site navigation mounted while secondary routes load on demand. */
+export default function Layout() {
   return (
     <div className="app-layout">
       <Header />
       <div className="app-container">
-        {children}
+        <Suspense fallback={<p className="route-loading" role="status">Loading…</p>}>
+          <Outlet />
+        </Suspense>
       </div>
       <Footer />
     </div>

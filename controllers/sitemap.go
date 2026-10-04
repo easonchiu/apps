@@ -22,6 +22,9 @@ func ReturnSitemap(c *gin.Context) {
         <loc>https://www.yaoshang.tech/privacy</loc>
     </url>
     <url>
+        <loc>https://www.yaoshang.tech/terms</loc>
+    </url>
+    <url>
         <loc>https://www.yaoshang.tech/contact</loc>
     </url>
 </urlset>`

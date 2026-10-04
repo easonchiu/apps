@@ -1,99 +1,40 @@
-# YSGame Studio Web Frontend
+# YSGame Studio Web
 
-这是 YSGame Studio 的前端项目，使用 React + TypeScript + Vite 构建。
+React 19.3 + TypeScript 6.0 + React Router 7.18 + Vite 8.3，使用原生 CSS。开发与构建要求 Node.js 24 LTS、npm 11。
 
-## 开发
-
-### 安装依赖
-
-```bash
-npm install
+```sh
+npm ci
+npm run dev       # http://localhost:5173
+npm run lint
+npm run audit:deps # 从 OSV 查询全部锁定依赖，需联网
+npm test          # Vitest + Testing Library，Happy DOM 环境
+npm run build     # 输出到 ../ui/dist，由 Go embed 加载
+npm run check     # 依次运行 lint、测试和生产构建
 ```
 
-### 开发模式
+项目仅使用 `package-lock.json` 锁定依赖。TypeScript 保持 6.0，以兼容当前 `typescript-eslint`；更新依赖需同时验证 `npm run check`。
 
-```bash
-npm run dev
-```
+## 目录
 
-访问 http://localhost:5173 查看开发服务器。
+- `src/components`：页头、页脚、共用布局和下载按钮
+- `src/pages`：首页、游戏详情、隐私、联系、反馈及后台
+- `src/pages/admin/feedbacks/use-feedbacks.ts`：反馈列表的请求与取消逻辑
+- `src/types/game.ts`：游戏展示数据
+- `src/App.tsx`：路由装配；首页直接加载，其余页面按路由加载
+- `public`：无需打包处理的静态资源
 
-### 构建生产版本
-
-```bash
-npm run build
-```
-
-构建产物会输出到 `../ui/dist` 目录，供 Go 应用的 embed 使用。
-
-## 项目结构
-
-```
-src/
-├── components/          # 可复用组件
-│   ├── Header.tsx      # 页头组件
-│   ├── Footer.tsx      # 页脚组件
-│   ├── Layout.tsx      # 布局组件
-│   └── DownloadButton.tsx  # 下载按钮组件
-├── pages/              # 页面组件
-│   ├── Home.tsx        # 首页
-│   ├── GameDetail.tsx  # 游戏详情页
-│   ├── Privacy.tsx     # 隐私政策页
-│   ├── Contact.tsx     # 联系我们页
-│   ├── News.tsx        # 新闻页
-│   └── NotFound.tsx    # 404 页面
-├── styles/             # 样式文件
-│   ├── common.css      # 通用样式
-│   ├── games.css       # 游戏相关样式
-│   ├── contact.css     # 联系页样式
-│   ├── privacy.css     # 隐私政策样式
-│   └── news.css        # 新闻页样式
-├── types/              # TypeScript 类型定义
-│   └── game.ts         # 游戏数据类型和数据
-├── App.tsx             # 应用主组件
-├── main.tsx            # 应用入口
-└── index.css           # 全局样式重置
-```
+公开页面共用一个布局，加载详情页时保留页头和页脚；管理页面不使用公开布局。反馈请求在筛选变化和离开页面时取消，防止旧结果覆盖新的列表。
 
 ## 路由
 
-- `/` - 首页（游戏列表）
-- `/games/:gameId` - 游戏详情页
-  - `/games/sudoku-crown` - Sudoku Crown
-  - `/games/block-cuties` - Block Cuties
-  - `/games/digit-merge` - Digit Merge
-- `/privacy` - 隐私政策
-- `/contact` - 联系我们
-- `/news` - 新闻（暂未启用）
+`/`、`/games/:gameId`、`/privacy`、`/contact`、`/feedback`、`/admin`、`/admin/feedbacks`，其他路径显示 404 页面。
 
-## 技术栈
+开发服务器把 `/wwwapi` 代理到 `http://127.0.0.1:8000`。要测试 API，在仓库根目录另开终端执行 `make start`。
 
-- React 19
-- TypeScript
-- React Router DOM
-- Vite
-- CSS (原生 CSS 变量)
+## Go 集成
 
-## 与 Go 后端集成
+构建输出为 `../ui/dist`。Go 将该目录嵌入二进制并提供静态文件与 SPA 深链接。仓库根目录的 `make build` 会先构建网页，再生成 Linux amd64 的 `run`，避免把旧网页打包进发布文件。
 
-构建后的静态文件会被 Go 的 `embed` 功能嵌入到二进制文件中。Go 应用会：
+## 新增游戏
 
-1. 使用 `embed.FS` 加载 `ui/dist` 目录
-2. 通过 Gin 框架提供静态文件服务
-3. 对于所有非 API 路由，返回 `index.html`，由 React Router 处理客户端路由
-
-## 添加新游戏
-
-要添加新游戏，编辑 `src/types/game.ts` 文件，在 `games` 对象中添加新的游戏数据：
-
-```typescript
-'new-game-id': {
-  id: 'new-game-id',
-  name: 'Game Name',
-  description: 'Game description',
-  icon: 'icon-url',
-  images: ['image1-url', 'image2-url'],
-  appStoreUrl: 'app-store-url',
-  content: ['paragraph1', 'paragraph2']
-}
-```
+在 `src/types/game.ts` 的 `games` 数据中添加稳定的 `id`、名称、描述、图标、截图、App Store 链接及正文。通用详情页自动读取这些字段，无需新增路由。

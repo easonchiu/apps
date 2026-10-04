@@ -1,11 +1,19 @@
-# 使用 Ubuntu 作为基础镜像
-FROM crpi-1q6uj003eu6yxxye.cn-shanghai.personal.cr.aliyuncs.com/yaoshang/ubuntu:25.10
+# 使用稳定版精简运行环境，Go 二进制由 make build 生成。
+FROM debian:13-slim
+
+# MongoDB TLS、外部 HTTPS 请求需要系统 CA 证书。
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
 # 将编译好的可执行文件复制到容器中
 COPY run /app/
 
 # 设置工作目录
 WORKDIR /app
+
+# 服务监听非特权端口，无需使用 root 身份。
+USER 10001:10001
 
 # 暴露程序运行的端口
 EXPOSE 8000

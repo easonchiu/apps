@@ -4,7 +4,6 @@
 #
 # 若 Go 程序读不到 env：确认 docker-compose.yml 与 .env 在同一目录；
 # 启动后看日志是否有 [MongoDB] MONGODB_URI from env / MONGODB_DATABASE from env。
-version: "3"
 services:
   app:
     image: crpi-1q6uj003eu6yxxye.cn-shanghai.personal.cr.aliyuncs.com/yaoshang/www:latest

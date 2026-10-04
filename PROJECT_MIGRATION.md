@@ -1,3 +1,5 @@
+> 此文档记录从 Go Template 到 React 的历史迁移。当前依赖版本、构建及部署命令以 [README](readme.md) 和 [快速开始](QUICKSTART.md) 为准。
+
 # 项目迁移说明
 
 本项目已从 Go Template 迁移到 React + Vite 实现。
@@ -33,7 +35,7 @@ apps/
 │   └── assets.go          # Go embed 配置
 ├── routers/
 │   └── routers.go         # 路由配置（简化为 SPA 服务）
-├── controllers/           # 已废弃，不再使用
+├── controllers/           # 反馈、认证、robots / sitemap 和 app-ads 接口
 └── main.go
 ```
 
@@ -59,7 +61,7 @@ apps/
    cd ..
    go run main.go
    ```
-   访问 http://localhost:9090
+   访问 http://localhost:8000
 
 #### 生产构建
 
@@ -172,7 +174,7 @@ A: 需要重新运行 `npm run build` 并重新编译 Go 应用。
 A: 前端使用 `npm run dev`，后端使用 `go run main.go`。前端开发时访问 Vite 开发服务器，后端测试时先构建前端。
 
 **Q: 如何调试生产构建？**
-A: 可以在本地运行 `npm run build` 和 `go run main.go`，访问 http://localhost:9090 测试。
+A: 可以在本地运行 `npm run build` 和 `go run main.go`，访问 http://localhost:8000 测试。
 
 **Q: 构建失败怎么办？**
 A: 

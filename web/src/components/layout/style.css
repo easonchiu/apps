@@ -18,3 +18,7 @@
         margin: 0;
     }
 }
+.route-loading {
+  padding: 40px 20px;
+  text-align: center;
+}
