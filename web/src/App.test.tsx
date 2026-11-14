@@ -62,7 +62,7 @@ it('loads the legal pages directly with current dates and contact details', asyn
   window.history.replaceState(null, '', '/terms');
   render(<App />);
   await screen.findByRole('heading', { name: 'Terms of Service', level: 1 });
-  expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-05');
+  expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-11-14');
   expect(screen.getByRole('link', { name: 'easonchiu19860129@gmail.com' }).getAttribute('href'))
     .toBe('mailto:easonchiu19860129@gmail.com');
 });

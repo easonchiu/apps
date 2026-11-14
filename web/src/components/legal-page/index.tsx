@@ -18,7 +18,7 @@ export default function LegalPage({ title, description, path, children }: LegalP
       <meta name="description" content={description} />
       <link rel="canonical" href={`${site.url}${path}`} />
       <h1>{title}</h1>
-      <p className="legal-date">Last updated: <time dateTime="2026-10-05">October 5, 2026</time></p>
+      <p className="legal-date">Last updated: <time dateTime="2026-11-14">November 14, 2026</time></p>
       <article className="legal-content">{children}</article>
       <nav className="legal-links" aria-label="Legal information">
         <Link to="/privacy" aria-current={path === '/privacy' ? 'page' : undefined}>Privacy Policy</Link>

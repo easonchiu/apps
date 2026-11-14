@@ -7,10 +7,10 @@ export default function Terms() {
   return (
     <LegalPage
       title="Terms of Service"
-      description="Terms for using YSGAME Studio games, including Piko Games, and our website."
+      description="Terms for using games and mobile applications developed or published by YSGAME Studio and our website."
       path="/terms"
     >
-      <p>These Terms of Service apply to the games provided by {site.name}, including Piko Games, and our website at <a href={site.url}>{site.url}</a> (together, the “Services”). By using the Services, you agree to these terms. If you do not agree, please stop using them. Our <Link to="/privacy">Privacy Policy</Link> explains how information is handled; using the Services is not, by itself, consent to optional tracking.</p>
+      <p>These Terms of Service apply to games and mobile applications developed or published by {site.name} and our website at <a href={site.url}>{site.url}</a> (together, the “Services”). By using the Services, you agree to these terms. If you do not agree, please stop using them. Our <Link to="/privacy">Privacy Policy</Link> explains how information is handled; using the Services is not, by itself, consent to optional tracking.</p>
 
       <h2>1. Playing our games</h2>
       <p>Our games are for personal entertainment. Please follow the age rating and requirements shown in the relevant app store. If you are below the age at which you can agree to these terms in your country, a parent or guardian should review them with you and approve your use. Purchases by minors require permission from a parent or guardian.</p>
@@ -26,13 +26,14 @@ export default function Terms() {
       </ul>
 
       <h2>3. Progress and settings</h2>
-      <p>Piko Games saves progress, unfinished games, favorites and settings on your device. In versions that offer iCloud Sync, you may also connect to Apple’s iCloud service to synchronize progress and favorites across devices. No separate account with us is required; your Apple Account and Apple’s terms apply to iCloud. Language, sound and haptics settings remain specific to each device.</p>
-      <p>Cloud sync depends on your account, connection, available storage and Apple’s service. Changes made offline are saved locally and can sync after you reconnect. Multi-device changes may be merged; resets and newer saved-game changes can replace older progress. When you change iCloud accounts, the game asks whether to merge device progress or restore that account’s save. Restoring replaces the device’s progress. Stopping sync does not erase an existing cloud save.</p>
-      <p>Deleting app or iCloud data, resetting progress, uninstalling the app or changing devices may cause data loss. Sync and operating-system backups are not a guarantee that every save can be recovered. Review the game’s sync status before relying on another device to continue playing.</p>
-      <p>Other games may handle saves differently. Check the features available in the game you are using. We cannot retrieve saves that exist only on your device.</p>
+      <p>Our games may save progress, scores, unfinished games, favorites and preferences on your device. Where cloud saves or synchronization are offered, the game explains how to use them, which data is synchronized and any account requirements. Platform services such as Apple iCloud are also subject to the provider’s terms.</p>
+      <p>Cloud synchronization depends on your account, connection, available storage and the provider’s service. Offline changes may synchronize after you reconnect. Multi-device changes may be merged or replaced, and resets or account changes may affect existing saves. Review the game’s information before merging accounts, restoring a save or resetting progress.</p>
+      <p>Deleting app or cloud data, resetting progress, uninstalling the app or changing devices may cause data loss. Stopping synchronization and deleting cloud data are separate actions. Synchronization and operating-system backups cannot guarantee recovery of every save. Check the save and recovery options available in the game you use.</p>
 
       <h2>4. Ads and optional purchases</h2>
-      <p>Some games may show ads or offer optional purchases. Only features actually offered in a particular game apply to you. Where rewarded ads are available, the game explains the reward and the conditions for receiving it. Ad availability may vary.</p>
+      <p>Our games may be supported by advertising, optional purchases or a combination of both. Advertising formats may include banners, interstitials and rewarded videos. The available formats, providers, features and purchases depend on the game, platform, region and version. The game’s privacy information explains the relevant advertising data practices and choices.</p>
+      <p>Where rewarded ads are offered, participation is optional. The game explains the reward and the requirements before you choose to watch, such as completing the video or another stated action. A reward is granted when the relevant conditions are met and completion is confirmed by the advertising service. Closing an ad early, declining required consent, a network or playback failure, or a verification failure may prevent a reward. Ad availability can vary.</p>
+      <p>You can manage advertising privacy choices using the controls described in the game and our Privacy Policy. The effect of a choice on advertising and related features depends on the game’s design and applicable requirements. Any ad-removal purchase explains its scope before purchase, including whether optional rewarded ads remain available.</p>
       <p>Where in-app purchases are offered, the price and what you receive are shown before you confirm. Payments are processed by the relevant app store under its terms. Refund requests should be made through that store or as required by applicable law. Where a purchase is eligible for restoration, use the game’s restore option or contact us for help. We do not promise that every type of purchase can be restored.</p>
 
       <h2>5. Our content and your feedback</h2>

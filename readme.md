@@ -31,7 +31,11 @@ MongoDB 配置使用 `MONGODB_URI`、`MONGODB_DATABASE`；管理员配置使用 
 - 隐私政策：`https://www.yaoshang.tech/privacy`
 - 服务条款：`https://www.yaoshang.tech/terms`
 
-页面通过共用 `web/src/components/legal-page` 排版，域名与联系邮箱集中在 `web/src/site.ts`。Piko Games 的说明覆盖本地存档及支持版本中的可选私有 CloudKit 同步；语言、声音、震动设置仍留在设备上。当前未接入广告和统计 SDK；其他游戏的 AdMob / Firebase 条款仅适用于实际接入的服务，发布前需核对已上线游戏的 SDK 清单。后续接入广告、统计或内购时，同步更新政策、页面日期及商店隐私披露；不能仅增加政策文案而省略必要的权限或同意流程。
+页面源码分别位于 `web/src/pages/privacy/index.tsx` 和 `web/src/pages/terms/index.tsx`，通过共用 `web/src/components/legal-page/index.tsx` 排版并维护更新日期，域名与联系邮箱集中在 `web/src/site.ts`。本仓库本地路径为 `/Users/zhaozhida/Documents/yaoshang/apps`。
+
+这两个页面作为 YSGAME Studio 开发或发行的游戏、移动应用及官网的共用政策，按各游戏实际提供的存档、云同步、广告、统计和购买功能适用。共用文案描述横幅、插屏、激励视频、奖励条件及隐私选择的一般规则，并按实际集成列出 TradPlus、Unity Ads、AdMob、Firebase 等服务。
+
+具体游戏的 SDK 清单、是否开启个性化或跟踪、奖励内容、设置入口和拒绝后的功能变化，应由该游戏的隐私告知、设置和商店披露准确说明。新增游戏可以沿用共用政策；新增服务商、数据类型、用途或其他重要处理变化时，需要补充对应披露并取得必要的同意，不能用共用政策提前授权未知的数据处理。调整这两个页面时同步更新共用页面日期，并核对 App 内实际行为。修改完成后在 `web` 目录运行 `npm run check`。构建后的页面进入 `ui/dist`，再由 Go embed 打包，发布后核验以上两个线上地址的日期与正文。
 
 ## 构建与容器
 
