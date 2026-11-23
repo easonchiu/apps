@@ -1,5 +1,8 @@
 .PHONY: all build check dev clean install web-dev web-build run docker start start-bg stop
 
+# 避免终端固定的 GOROOT 混入其他版本；由 go 根据 go.mod 选择匹配的工具链。
+unexport GOROOT
+
 # 安装依赖
 install:
 	cd web && npm ci
