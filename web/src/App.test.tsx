@@ -56,6 +56,7 @@ it('opens terms from the footer and provides a direct link back to privacy', asy
   expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href'))
     .toBe('https://www.yaoshang.tech/privacy');
   expect(document.title).toBe('Privacy Policy | YSGAME Studio');
+  expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-11-26');
 });
 
 it('loads the legal pages directly with current dates and contact details', async () => {
