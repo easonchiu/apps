@@ -64,8 +64,8 @@ it('loads the legal pages directly with current dates and contact details', asyn
   render(<App />);
   await screen.findByRole('heading', { name: 'Terms of Service', level: 1 });
   expect(document.querySelector('time')?.getAttribute('datetime')).toBe('2026-11-14');
-  expect(screen.getByRole('link', { name: 'easonchiu19860129@gmail.com' }).getAttribute('href'))
-    .toBe('mailto:easonchiu19860129@gmail.com');
+  expect(screen.getByRole('link', { name: 'zhaozhida@yaoshang.tech' }).getAttribute('href'))
+    .toBe('mailto:zhaozhida@yaoshang.tech');
 });
 
 it('keeps the lazy admin login outside the public layout', async () => {

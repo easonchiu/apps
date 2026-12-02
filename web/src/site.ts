@@ -2,5 +2,5 @@
 export const site = {
   name: 'YSGAME Studio',
   url: 'https://www.yaoshang.tech',
-  email: 'easonchiu19860129@gmail.com',
+  email: 'zhaozhida@yaoshang.tech',
 } as const;
