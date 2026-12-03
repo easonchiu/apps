@@ -1,5 +1,8 @@
 # 使用稳定版精简运行环境，Go 二进制由 make build 生成。
-FROM debian:13-slim
+# 从 ECR Public 拉取 Docker Official Images，避免依赖 Docker Hub 的直连网络。
+# 可通过 --build-arg BASE_IMAGE=... 使用其他镜像源或内部仓库。
+ARG BASE_IMAGE=public.ecr.aws/docker/library/debian:13-slim
+FROM ${BASE_IMAGE}
 
 # MongoDB TLS、外部 HTTPS 请求需要系统 CA 证书。
 RUN apt-get update \

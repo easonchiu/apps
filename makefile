@@ -1,7 +1,10 @@
-.PHONY: all build check dev clean install web-dev web-build run docker start start-bg stop
+.PHONY: all build check dev clean install web-dev web-build run docker-build docker start start-bg stop
 
 # 避免终端固定的 GOROOT 混入其他版本；由 go 根据 go.mod 选择匹配的工具链。
 unexport GOROOT
+
+IMAGE ?= crpi-1q6uj003eu6yxxye.cn-shanghai.personal.cr.aliyuncs.com/yaoshang/www:latest
+BASE_IMAGE ?= public.ecr.aws/docker/library/debian:13-slim
 
 # 安装依赖
 install:
@@ -23,10 +26,12 @@ dev: web-build
 build: web-build
 	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o ./run -tags=jsoniter -trimpath -ldflags '-s -w'
 
-docker: web-build build
-	docker build --platform linux/amd64 --rm -t crpi-1q6uj003eu6yxxye.cn-shanghai.personal.cr.aliyuncs.com/yaoshang/www:latest .
-	docker push crpi-1q6uj003eu6yxxye.cn-shanghai.personal.cr.aliyuncs.com/yaoshang/www:latest
-	rm -rf ./run
+docker-build: build
+	docker build --platform linux/amd64 --rm --build-arg BASE_IMAGE="$(BASE_IMAGE)" -t "$(IMAGE)" .
+
+docker: docker-build
+	docker push "$(IMAGE)"
+	rm -f ./run
 
 # 本地用 Docker 跑（需先 make docker 或已有镜像）。数据库环境变量示例：
 # docker run -p 8000:8000 -e MONGODB_URI=mongodb://host:27017 -e MONGODB_DATABASE=ysgame crpi-1q6uj003eu6yxxye.cn-shanghai.personal.cr.aliyuncs.com/yaoshang/www:latest

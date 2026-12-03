@@ -74,8 +74,14 @@ make docker
 此命令会构建并推送镜像到 makefile 中已有的镜像仓库，属于发布操作。只构建本地镜像时：
 
 ```sh
-make build
-docker build --platform linux/amd64 -t ysgame:local .
+make docker-build IMAGE=ysgame:local
+```
+
+默认从 ECR Public 拉取 `public.ecr.aws/docker/library/debian:13-slim`，避免 Docker Hub 连接被重置时出现 `registry-1.docker.io ... EOF`。也可指定其他可访问的基础镜像：
+
+```sh
+make docker-build IMAGE=ysgame:local BASE_IMAGE=debian:13-slim
+# 直接调用 Docker 时，使用 --build-arg BASE_IMAGE=你的基础镜像地址。
 ```
 
 容器监听 8000，内含 TLS 证书并以非 root 身份运行。应用设置、数据库连接通过运行时环境变量传入。
